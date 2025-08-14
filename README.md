@@ -9,6 +9,10 @@ A modern, production-ready React application built with Next.js 15, TypeScript, 
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4.0.0-06B6D4)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+## 🚀 Live Demo
+[Vercel Hosted Preview](https://pokemaine.vercel.app/)
+
+
 ## ✨ Features
 
 ### 🚀 **Core Functionality**
