@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
@@ -19,15 +18,6 @@ export const metadata: Metadata = {
     description: 'Explore the world of Pokémon with advanced search, filtering, and favorites',
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Pokémon Explorer',
-    description: 'Explore the world of Pokémon',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
 }
 
 export default function RootLayout({
@@ -40,11 +30,11 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100 transition-colors duration-300`}>
         <ThemeProvider>
           <QueryProvider>
             <ErrorBoundary>
-              <div className="min-h-screen bg-background text-foreground">
+              <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
                 <Header />
                 <main className="container mx-auto px-4 py-8">
                   {children}

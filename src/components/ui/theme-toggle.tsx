@@ -8,13 +8,13 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
 
   const themes = [
-    { name: 'light', icon: Sun, label: 'Light' },
-    { name: 'dark', icon: Moon, label: 'Dark' },
-    { name: 'system', icon: Monitor, label: 'System' },
-  ] as const
+    { name: 'light' as const, icon: Sun, label: 'Light' },
+    { name: 'dark' as const, icon: Moon, label: 'Dark' },
+    { name: 'system' as const, icon: Monitor, label: 'System' },
+  ]
 
   return (
-    <div className="flex items-center bg-muted rounded-lg p-1">
+    <div className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
       {themes.map(({ name, icon: Icon, label }) => (
         <button
           key={name}
@@ -22,8 +22,8 @@ export function ThemeToggle() {
           className={cn(
             'flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all',
             theme === name
-              ? 'bg-background text-foreground shadow-sm'
-              : 'text-muted-foreground hover:text-foreground'
+              ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
+              : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
           )}
           aria-label={`Switch to ${label} theme`}
         >

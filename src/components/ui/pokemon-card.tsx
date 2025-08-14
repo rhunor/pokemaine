@@ -4,8 +4,7 @@ import { memo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Heart, Info } from 'lucide-react'
-import {  formatPokemonName, getTypeColorClass, getTypeColor, getPokemonIdFromUrl } from '@/lib/utils/pokemon-helpers'
-import { cn } from '@/lib/utils/cn'
+import { cn, formatPokemonName, getTypeColor, getPokemonIdFromUrl } from '@/lib/utils'
 import { useFavorites } from '@/lib/hooks/use-favorites'
 import type { Pokemon } from '@/types/pokemon'
 
@@ -31,14 +30,13 @@ export const PokemonCard = memo(function PokemonCard({
   }
 
   const primaryType = pokemon.types[0]?.type.name || 'normal'
-  const typeColorClass = getTypeColorClass(primaryType)
   const typeColor = getTypeColor(primaryType)
 
   return (
     <Link href={`/pokemon/${pokemonId}`} className="group block">
       <div 
         className={cn(
-          'relative bg-card text-card-foreground rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border border-border',
+          'relative bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/50 transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border border-gray-200 dark:border-gray-700',
           className
         )}
         style={{ 
@@ -51,8 +49,8 @@ export const PokemonCard = memo(function PokemonCard({
           className={cn(
             'absolute top-3 right-3 z-10 p-2 rounded-full transition-all duration-200 hover:scale-110',
             favorite 
-              ? 'bg-destructive text-destructive-foreground shadow-lg' 
-              : 'bg-card/80 text-muted-foreground hover:bg-card'
+              ? 'bg-red-500 text-white shadow-lg' 
+              : 'bg-white/80 dark:bg-gray-800/80 text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-gray-800'
           )}
           aria-label={favorite ? 'Remove from favorites' : 'Add to favorites'}
         >
@@ -63,13 +61,13 @@ export const PokemonCard = memo(function PokemonCard({
         </button>
 
         {/* Pokemon Image */}
-        <div className="relative h-48 flex items-center justify-center p-4">
+        <div className="relative h-48 flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800">
           <Image
             src={pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default}
             alt={formatPokemonName(pokemon.name)}
             width={120}
             height={120}
-            className="object-contain group-hover:scale-110 transition-transform duration-300"
+            className="object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg"
             loading="lazy"
             onError={(e) => {
               const target = e.target as HTMLImageElement
@@ -78,14 +76,14 @@ export const PokemonCard = memo(function PokemonCard({
           />
           
           {/* Pokemon ID Badge */}
-          <div className="absolute top-2 left-2 bg-black/20 text-white text-xs font-bold px-2 py-1 rounded-full">
+          <div className="absolute top-2 left-2 bg-black/20 dark:bg-white/20 text-white text-xs font-bold px-2 py-1 rounded-full">
             #{pokemonId.toString().padStart(3, '0')}
           </div>
         </div>
 
         {/* Pokemon Info */}
-        <div className="p-4 pt-0">
-          <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+        <div className="p-4 pt-0 bg-white dark:bg-gray-800">
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             {formatPokemonName(pokemon.name)}
           </h3>
 
@@ -94,10 +92,8 @@ export const PokemonCard = memo(function PokemonCard({
             {pokemon.types.map(({ type }) => (
               <span
                 key={type.name}
-                className={cn(
-                  'px-3 py-1 rounded-full text-xs font-medium text-white',
-                  getTypeColorClass(type.name)
-                )}
+                className="px-3 py-1 rounded-full text-xs font-medium text-white shadow-sm"
+                style={{ backgroundColor: getTypeColor(type.name) }}
               >
                 {formatPokemonName(type.name)}
               </span>
@@ -108,20 +104,20 @@ export const PokemonCard = memo(function PokemonCard({
           {showStats && (
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Height:</span>
-                <span className="font-medium">{pokemon.height / 10}m</span>
+                <span className="text-gray-600 dark:text-gray-400">Height:</span>
+                <span className="font-medium text-gray-900 dark:text-white">{pokemon.height / 10}m</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Weight:</span>
-                <span className="font-medium">{pokemon.weight / 10}kg</span>
+                <span className="text-gray-600 dark:text-gray-400">Weight:</span>
+                <span className="font-medium text-gray-900 dark:text-white">{pokemon.weight / 10}kg</span>
               </div>
             </div>
           )}
 
           {/* View Details Indicator */}
-          <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
-            <span className="text-sm text-muted-foreground">View Details</span>
-            <Info size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
+          <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+            <span className="text-sm text-gray-500 dark:text-gray-400">View Details</span>
+            <Info size={16} className="text-gray-400 dark:text-gray-500 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors" />
           </div>
         </div>
       </div>

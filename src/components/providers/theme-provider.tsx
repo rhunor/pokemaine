@@ -1,7 +1,6 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import { useLocalStorage } from '@/lib/hooks/use-local-storage'
 
 type Theme = 'dark' | 'light' | 'system'
 
@@ -26,10 +25,15 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 export function ThemeProvider({
   children,
   defaultTheme = 'system',
-  storageKey = 'ui-theme',
+  storageKey = 'pokemon-explorer-theme',
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useLocalStorage<Theme>(storageKey, defaultTheme)
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      return (localStorage.getItem(storageKey) as Theme) || defaultTheme
+    }
+    return defaultTheme
+  })
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -40,27 +44,61 @@ export function ThemeProvider({
     if (!mounted) return
 
     const root = window.document.documentElement
+    
+    // Remove existing theme classes
     root.classList.remove('light', 'dark')
 
+    let effectiveTheme: 'light' | 'dark'
+
     if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? 'dark'
-        : 'light'
-      root.classList.add(systemTheme)
-      return
+      effectiveTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    } else {
+      effectiveTheme = theme
     }
 
-    root.classList.add(theme)
+    // Add the effective theme class
+    root.classList.add(effectiveTheme)
+    
+    // Debug logging
+    console.log('Theme applied:', effectiveTheme)
+    console.log('HTML classes:', root.classList.toString())
+    
+    // Also set data attribute for compatibility
+    root.setAttribute('data-theme', effectiveTheme)
+    
   }, [theme, mounted])
+
+  // Listen for system theme changes
+  useEffect(() => {
+    if (!mounted || theme !== 'system') return
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const handleChange = () => {
+      const root = window.document.documentElement
+      root.classList.remove('light', 'dark')
+      root.classList.add(mediaQuery.matches ? 'dark' : 'light')
+      root.setAttribute('data-theme', mediaQuery.matches ? 'dark' : 'light')
+    }
+
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [theme, mounted])
+
+  const updateTheme = (newTheme: Theme) => {
+    setTheme(newTheme)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(storageKey, newTheme)
+    }
+  }
 
   const value = {
     theme,
-    setTheme,
+    setTheme: updateTheme,
   }
 
+  // Prevent hydration mismatch
   if (!mounted) {
-    return null
+    return <div style={{ visibility: 'hidden' }}>{children}</div>
   }
 
   return (

@@ -66,19 +66,19 @@ export function SearchFilters({
     <div className={cn('space-y-4', className)}>
       {/* Search Bar */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={20} />
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
         <input
           type="text"
           placeholder="Search Pokémon..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground placeholder-muted-foreground"
+          className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-colors"
           aria-label="Search Pokémon"
         />
         {search && (
           <button
             onClick={() => setSearch('')}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
             aria-label="Clear search"
           >
             <X size={20} />
@@ -93,21 +93,21 @@ export function SearchFilters({
           className={cn(
             'flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors',
             showFilters 
-              ? 'bg-primary/10 border-primary text-primary'
-              : 'bg-background border-border text-foreground hover:bg-accent'
+              ? 'bg-blue-50 dark:bg-blue-900/50 border-blue-300 dark:border-blue-600 text-blue-700 dark:text-blue-300'
+              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
           )}
         >
           <Filter size={16} />
           <span>Filters</span>
           {hasActiveFilters && (
-            <div className="w-2 h-2 bg-primary rounded-full"></div>
+            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
           )}
         </button>
 
         {hasActiveFilters && (
           <button
             onClick={handleClearFilters}
-            className="text-sm text-muted-foreground hover:text-foreground underline"
+            className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 underline transition-colors"
           >
             Clear all filters
           </button>
@@ -116,16 +116,16 @@ export function SearchFilters({
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-muted p-4 rounded-lg border border-border space-y-4">
+        <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 space-y-4">
           {/* Type Filter */}
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Type
             </label>
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="w-full p-2 border border-border rounded-md focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground"
+              className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors"
             >
               <option value="">All Types</option>
               {POKEMON_TYPES.map((pokemonType) => (
@@ -138,14 +138,14 @@ export function SearchFilters({
 
           {/* Sort Options */}
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Sort By
             </label>
             <div className="flex gap-2">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="flex-1 p-2 border border-border rounded-md focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground"
+                className="flex-1 p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -156,10 +156,10 @@ export function SearchFilters({
               <button
                 onClick={toggleSortOrder}
                 className={cn(
-                  'p-2 border border-border rounded-md hover:bg-accent transition-colors',
+                  'p-2 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors',
                   sortOrder === 'desc' 
-                    ? 'bg-primary/10 border-primary text-primary'
-                    : 'bg-background text-foreground'
+                    ? 'bg-blue-50 dark:bg-blue-900/50 border-blue-300 dark:border-blue-600 text-blue-700 dark:text-blue-300'
+                    : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
                 )}
                 aria-label={`Sort ${sortOrder === 'asc' ? 'ascending' : 'descending'}`}
               >

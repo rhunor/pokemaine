@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState, useCallback, Suspense } from 'react'
@@ -30,17 +29,17 @@ function HomePage() {
 
   return (
     <div className="space-y-8">
-     
+      {/* Header */}
       <div className="text-center">
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
           Pokémon Explorer
         </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
           Discover, search, and collect your favorite Pokémon with our comprehensive explorer
         </p>
       </div>
 
-     
+      {/* Search and Filters */}
       <div className="max-w-4xl mx-auto">
         <SearchFilters
           onSearchChange={handleSearchChange}
@@ -49,7 +48,7 @@ function HomePage() {
         />
       </div>
 
-     
+      {/* Pokemon List */}
       <Suspense fallback={
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {Array.from({ length: 8 }).map((_, i) => (

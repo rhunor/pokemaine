@@ -1,26 +1,29 @@
 @import 'tailwindcss';
 
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* Color System */
-  --color-background: light-dark(255 255 255, 15 23 42);
-  --color-foreground: light-dark(15 23 42, 241 245 249);
-  --color-card: light-dark(255 255 255, 15 23 42);
-  --color-card-foreground: light-dark(15 23 42, 241 245 249);
-  --color-popover: light-dark(255 255 255, 15 23 42);
-  --color-popover-foreground: light-dark(15 23 42, 241 245 249);
-  --color-primary: light-dark(59 130 246, 96 165 250);
-  --color-primary-foreground: light-dark(255 255 255, 15 23 42);
-  --color-secondary: light-dark(241 245 249, 30 41 59);
-  --color-secondary-foreground: light-dark(15 23 42, 241 245 249);
-  --color-muted: light-dark(241 245 249, 30 41 59);
-  --color-muted-foreground: light-dark(100 116 139, 148 163 184);
-  --color-accent: light-dark(241 245 249, 30 41 59);
-  --color-accent-foreground: light-dark(15 23 42, 241 245 249);
-  --color-destructive: light-dark(239 68 68, 220 38 38);
-  --color-destructive-foreground: light-dark(255 255 255, 241 245 249);
-  --color-border: light-dark(226 232 240, 30 41 59);
-  --color-input: light-dark(226 232 240, 30 41 59);
-  --color-ring: light-dark(59 130 246, 96 165 250);
+  /* Light theme colors (default) */
+  --color-background: 255 255 255;
+  --color-foreground: 15 23 42;
+  --color-card: 255 255 255;
+  --color-card-foreground: 15 23 42;
+  --color-popover: 255 255 255;
+  --color-popover-foreground: 15 23 42;
+  --color-primary: 59 130 246;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 241 245 249;
+  --color-secondary-foreground: 15 23 42;
+  --color-muted: 241 245 249;
+  --color-muted-foreground: 100 116 139;
+  --color-accent: 241 245 249;
+  --color-accent-foreground: 15 23 42;
+  --color-destructive: 239 68 68;
+  --color-destructive-foreground: 255 255 255;
+  --color-border: 226 232 240;
+  --color-input: 226 232 240;
+  --color-ring: 59 130 246;
   
   /* Pokemon Type Colors */
   --color-pokemon-normal: 168 168 120;
@@ -46,157 +49,53 @@
   --radius-lg: 12px;
   --radius-md: 8px;
   --radius-sm: 4px;
-  
-  /* Spacing */
-  --spacing-container: 1rem;
-  
-  /* Fonts */
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
-/* Custom Components */
-@layer components {
-  .container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: var(--spacing-container);
-    padding-right: var(--spacing-container);
-  }
-  
-  @media (min-width: 640px) {
-    .container {
-      max-width: 640px;
-    }
-  }
-  
-  @media (min-width: 768px) {
-    .container {
-      max-width: 768px;
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    .container {
-      max-width: 1024px;
-    }
-  }
-  
-  @media (min-width: 1280px) {
-    .container {
-      max-width: 1280px;
-    }
-  }
-  
-  @media (min-width: 1536px) {
-    .container {
-      max-width: 1536px;
-    }
+/* Dark theme colors */
+@layer theme {
+  .dark {
+    --color-background: 15 23 42;
+    --color-foreground: 241 245 249;
+    --color-card: 30 41 59;
+    --color-card-foreground: 241 245 249;
+    --color-popover: 30 41 59;
+    --color-popover-foreground: 241 245 249;
+    --color-primary: 96 165 250;
+    --color-primary-foreground: 15 23 42;
+    --color-secondary: 51 65 85;
+    --color-secondary-foreground: 241 245 249;
+    --color-muted: 51 65 85;
+    --color-muted-foreground: 148 163 184;
+    --color-accent: 51 65 85;
+    --color-accent-foreground: 241 245 249;
+    --color-destructive: 220 38 38;
+    --color-destructive-foreground: 241 245 249;
+    --color-border: 51 65 85;
+    --color-input: 51 65 85;
+    --color-ring: 96 165 250;
   }
 }
 
-/* Custom Utilities */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .pokemon-type-normal {
-    background-color: rgb(var(--color-pokemon-normal));
-  }
-  
-  .pokemon-type-fire {
-    background-color: rgb(var(--color-pokemon-fire));
-  }
-  
-  .pokemon-type-water {
-    background-color: rgb(var(--color-pokemon-water));
-  }
-  
-  .pokemon-type-electric {
-    background-color: rgb(var(--color-pokemon-electric));
-  }
-  
-  .pokemon-type-grass {
-    background-color: rgb(var(--color-pokemon-grass));
-  }
-  
-  .pokemon-type-ice {
-    background-color: rgb(var(--color-pokemon-ice));
-  }
-  
-  .pokemon-type-fighting {
-    background-color: rgb(var(--color-pokemon-fighting));
-  }
-  
-  .pokemon-type-poison {
-    background-color: rgb(var(--color-pokemon-poison));
-  }
-  
-  .pokemon-type-ground {
-    background-color: rgb(var(--color-pokemon-ground));
-  }
-  
-  .pokemon-type-flying {
-    background-color: rgb(var(--color-pokemon-flying));
-  }
-  
-  .pokemon-type-psychic {
-    background-color: rgb(var(--color-pokemon-psychic));
-  }
-  
-  .pokemon-type-bug {
-    background-color: rgb(var(--color-pokemon-bug));
-  }
-  
-  .pokemon-type-rock {
-    background-color: rgb(var(--color-pokemon-rock));
-  }
-  
-  .pokemon-type-ghost {
-    background-color: rgb(var(--color-pokemon-ghost));
-  }
-  
-  .pokemon-type-dragon {
-    background-color: rgb(var(--color-pokemon-dragon));
-  }
-  
-  .pokemon-type-dark {
-    background-color: rgb(var(--color-pokemon-dark));
-  }
-  
-  .pokemon-type-steel {
-    background-color: rgb(var(--color-pokemon-steel));
-  }
-  
-  .pokemon-type-fairy {
-    background-color: rgb(var(--color-pokemon-fairy));
-  }
-}
-
-/* Custom scrollbar */
+/* Custom scrollbar with dark mode */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: rgb(var(--color-muted));
+  @apply bg-gray-100 dark:bg-gray-800;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--color-border));
-  border-radius: var(--radius-sm);
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(var(--color-accent));
+  @apply bg-gray-500 dark:bg-gray-500;
 }
 
 /* Focus styles for accessibility */
 .focus-visible:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgb(var(--color-ring));
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-gray-800;
 }
 
 /* Animation keyframes */
@@ -216,28 +115,10 @@
   }
 }
 
-@keyframes pulseSubtle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.8; }
-}
-
-@keyframes bounceGentle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
 .animate-fade-in {
   animation: fadeIn 0.5s ease-in-out;
 }
 
 .animate-slide-up {
   animation: slideUp 0.3s ease-out;
-}
-
-.animate-pulse-subtle {
-  animation: pulseSubtle 2s infinite;
-}
-
-.animate-bounce-gentle {
-  animation: bounceGentle 1s ease-in-out infinite;
 }
